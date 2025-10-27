@@ -11,7 +11,7 @@ class Themes extends ChangeNotifier {
 
     colorScheme: ColorScheme.light(
       secondary: Color(0xFF004E89),
-      surface: Colors.grey.shade50, //app bar color
+      surface: Color(0xfff3f7fb), //app bar color
     )
   );
 

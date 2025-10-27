@@ -1,6 +1,7 @@
 import 'package:errorfx/service/home_service.dart';
 import 'package:errorfx/service/user_services.dart';
 import 'package:errorfx/utils/consts/theme.dart';
+import 'package:errorfx/view/auth/forget_password.dart';
 import 'package:errorfx/view/auth/sign_in.dart';
 import 'package:errorfx/view/auth/sign_up.dart';
 import 'package:errorfx/view_model/user_v_m.dart';
@@ -42,6 +43,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/sign_in': (context) => SignIn(),
         '/sign_up': (context) => SignUp(),
+        '/forget_password': (context) => ForgetPassword(),
       },
     );
   }

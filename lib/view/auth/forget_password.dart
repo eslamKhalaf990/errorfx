@@ -20,14 +20,10 @@ class ForgetPassword extends StatelessWidget {
   Widget build(BuildContext context) {
     final userViewModel = Provider.of<UserViewModel>(context);
     return Scaffold(
+      appBar: DefaultAppBar(title: "Forget Password", titleColor: Colors.black,),
       body: Stack(
         children: [
-          //pattern background
-          const BackgroundImage(),
-
           // default app bar
-          DefaultAppBar(title: "Forget Password", titleColor: Colors.black,),
-
           //main content
           SafeArea(
             child: Padding(
@@ -39,11 +35,14 @@ class ForgetPassword extends StatelessWidget {
                     shrinkWrap: true,
                     children: [
                       // forget password txt
-                      Text(
-                        "Send OTP to your email",
-                        style:
-                            const TextStyle(color: Colors.black, fontSize: 18),
-                        textAlign: TextAlign.center,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: Text(
+                          "Send OTP to your email",
+                          style:
+                              const TextStyle(color: Colors.black, fontSize: 18),
+                          // textAlign: TextAlign.center,
+                        ),
                       ),
 
                       const SizedBox(height: 20),
