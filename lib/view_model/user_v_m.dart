@@ -20,7 +20,6 @@ class UserViewModel extends ChangeNotifier {
   //calling user model to inject his data sign in or sign up
   User? user;
 
-
   //to show loader
   bool isLoading = false;
 
@@ -68,12 +67,8 @@ class UserViewModel extends ChangeNotifier {
           await SecureStorage.write("password", password);
           await SharedPreference.saveFirstTime("false");
 
-          //fetch user data
-          http.Response userData = await _userServices.getUserData(token);
-          final decodedUserData = jsonDecode(userData.body)["customer"];
-
           //create user profile
-          User profile = User.fromJson(decodedUserData);
+          User profile = User();
           profile.token = token;
           profile.email = email;
           profile.password = password;

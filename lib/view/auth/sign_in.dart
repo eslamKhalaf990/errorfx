@@ -1,4 +1,3 @@
-
 import 'package:errorfx/controller/nav_bar_controller.dart';
 import 'package:errorfx/utils/consts/const_vars.dart';
 import 'package:errorfx/utils/consts/localization.dart';
@@ -30,6 +29,11 @@ class SignIn extends StatelessWidget {
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
+              ImageIcon(AssetImage("assets/images/Logo.png"), size: 250, color: Theme.of(context).colorScheme.tertiary,),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 15.0),
+                child: DefaultText(txt: "ERRoR FX", size: 40, color: Theme.of(context).colorScheme.tertiary),
+              ),
               Form(
                 key: _formKey,
                 child: Container(
@@ -43,10 +47,6 @@ class SignIn extends StatelessWidget {
                       child: ListView(
                         shrinkWrap: true,
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 30.0),
-                            child: DefaultText(txt: "ERRoR FX", size: 40, color: Theme.of(context).colorScheme.tertiary),
-                          ),
 
                           // fields
                           Column(

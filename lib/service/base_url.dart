@@ -3,7 +3,7 @@ import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/cupertino.dart';
 
 class BaseURL {
-  static String baseURL = "https://fitplus.dmsisystems.com/";
+  static String baseURL = "http://67.211.210.15:5000/";
 
   static Future<void> init() async {
     try {
@@ -32,13 +32,13 @@ class BaseURL {
   }
 
   /// =============== Authentication APIs ============== ///
-  static String signInApi = '${baseURL}MobileApp/Login';
-  static String signUpApi = '${baseURL}MobileApp/SignUP';
-  static String changePasswordApi = '${baseURL}MobileHome/ChangePassword';
-  static String forgetPasswordApi = '${baseURL}MobileApp/ForgetPassword';
+  static String signInApi = '${baseURL}Home/Login';
+  static String signUpApi = '${baseURL}Home/SignUP';
+  static String changePasswordApi = '${baseURL}Home/ChangePassword';
+  static String forgetPasswordApi = '${baseURL}Home/ForgetPassword';
   static String deleteAccountApi = '${baseURL}MobileApp/DeleteUser';
-  static String verifyOtpApi = '${baseURL}MobileApp/VerifyCode';
-  static String createPasswordApi = '${baseURL}MobileApp/ResetPassword';
+  static String verifyOtpApi = '${baseURL}Home/VerifyCode';
+  static String createPasswordApi = '${baseURL}Home/ResetPassword';
   /// =============== Authentication APIs ============== ///
 
   /// ===============   User Data APIs    ============== ///

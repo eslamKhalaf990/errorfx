@@ -19,13 +19,12 @@ class EmailOtp extends StatelessWidget {
     final userViewModel = Provider.of<UserViewModel>(context);
 
     return Scaffold(
+      appBar: DefaultAppBar(
+        title: "Verify OTP",
+        titleColor: Colors.black,
+      ),
       body: Stack(
         children: [
-          const BackgroundImage(),
-          DefaultAppBar(
-            title: "Verify OTP",
-            titleColor: Colors.black,
-          ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),

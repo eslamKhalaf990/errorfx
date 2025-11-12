@@ -1,4 +1,3 @@
-import 'package:errorfx/utils/defaults/background_image.dart';
 import 'package:errorfx/utils/defaults/default_app_bar.dart';
 import 'package:errorfx/utils/defaults/default_button.dart';
 import 'package:errorfx/utils/defaults/default_form_field.dart';
@@ -20,34 +19,38 @@ class ForgetPassword extends StatelessWidget {
   Widget build(BuildContext context) {
     final userViewModel = Provider.of<UserViewModel>(context);
     return Scaffold(
-      appBar: DefaultAppBar(title: "Forget Password", titleColor: Colors.black,),
+      appBar: DefaultAppBar(title: "Forget Password", titleColor: Theme.of(context).colorScheme.onPrimary, backgroundColor: Colors.transparent,),
+      extendBodyBehindAppBar: true,
       body: Stack(
         children: [
           // default app bar
           //main content
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Form(
-                key: formKey,
-                child: Center(
-                  child: ListView(
-                    shrinkWrap: true,
+          Form(
+            key: formKey,
+            child: ListView(
+              shrinkWrap: true,
+              padding: EdgeInsets.zero,
+              children: [
+                // forget password txt
+                Container(
+                  color: Theme.of(context).colorScheme.tertiary,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 15.0, right: 15, top: 150, bottom: 15 ),
+                    child: Text(
+                      "Send OTP to your email",
+                      style:
+                      TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // email field
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                  child: Column(
                     children: [
-                      // forget password txt
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Text(
-                          "Send OTP to your email",
-                          style:
-                              const TextStyle(color: Colors.black, fontSize: 18),
-                          // textAlign: TextAlign.center,
-                        ),
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      // email field
                       DefaultFormField(
                         controller: _email,
                         iconData: Iconsax.sms,
@@ -94,7 +97,7 @@ class ForgetPassword extends StatelessWidget {
                     ],
                   ),
                 ),
-              ),
+              ],
             ),
           ),
 

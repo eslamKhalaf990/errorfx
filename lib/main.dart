@@ -1,9 +1,12 @@
 import 'package:errorfx/service/home_service.dart';
 import 'package:errorfx/service/user_services.dart';
 import 'package:errorfx/utils/consts/theme.dart';
+import 'package:errorfx/utils/helpers/navigation.dart';
+import 'package:errorfx/view/auth/email_otp.dart';
 import 'package:errorfx/view/auth/forget_password.dart';
 import 'package:errorfx/view/auth/sign_in.dart';
 import 'package:errorfx/view/auth/sign_up.dart';
+import 'package:errorfx/view/home/home.dart';
 import 'package:errorfx/view_model/user_v_m.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -39,11 +42,14 @@ class MyApp extends StatelessWidget {
       title: 'ErrorFX',
       theme: Themes.getMode(context),
       debugShowCheckedModeBanner: false,
+      navigatorKey: navigatorKey,
       home: SignIn(),
       routes: {
         '/sign_in': (context) => SignIn(),
         '/sign_up': (context) => SignUp(),
+        '/home': (context) => PostsTimelinePage(),
         '/forget_password': (context) => ForgetPassword(),
+        '/email_otp': (context) => EmailOtp(),
       },
     );
   }
